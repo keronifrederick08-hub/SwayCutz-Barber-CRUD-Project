@@ -1,0 +1,383 @@
+/* ============================================================================
+   SwayCutz Barber Studio (Keroni Frederick) 
+   ============================================================================ */
+
+:root {
+    --bg-dark: #0b0d12;
+    --bg-card: #161922;
+    --bg-surface: #1f2430;
+    --bg-nav: #0f1218;
+    --gold: #facc15;
+    --gold-hover: #fde047;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-subtle: rgba(248, 250, 252, 0.16);
+}
+
+/* Light Mode Overrides */
+body.light-theme {
+    --bg-dark: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-surface: #f1f5f9;
+    --bg-nav: #ffffff;
+    --gold: #d97706;
+    --gold-hover: #b45309;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border-subtle: rgba(15, 23, 42, 0.14);
+}
+
+body.bg-dark-theme {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-primary);
+}
+
+/* Ensure secondary & muted text stays readable in both themes */
+.text-secondary,
+.text-muted,
+small.text-secondary,
+p.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+body.light-theme .text-white,
+body.light-theme .navbar-brand,
+body.light-theme .navbar-dark .navbar-nav .nav-link {
+    color: var(--text-primary) !important;
+}
+
+body.light-theme .navbar-toggler {
+    border-color: rgba(15, 23, 42, 0.25);
+    filter: invert(1);
+}
+
+body.light-theme .border-secondary {
+    border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+body.light-theme .bg-dark {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}
+
+body.light-theme .auth-hero-panel {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-surface) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 0.2rem rgba(250, 204, 21, 0.25) !important;
+}
+
+.bg-card {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.bg-nav {
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 0.25s ease;
+}
+
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.bg-gold {
+    background-color: var(--gold) !important;
+    color: #0b0d12 !important;
+}
+
+.border-gold {
+    border-color: var(--gold) !important;
+}
+
+.border-gold-subtle {
+    border: 1px solid rgba(250, 204, 21, 0.45);
+}
+
+/* Animated Classic Barber Pole Top Accent Bar (@keyframes) */
+.barber-pole-bar {
+    height: 5px;
+    width: 100%;
+    background: repeating-linear-gradient(
+        -45deg,
+        #facc15,
+        #facc15 12px,
+        #ffffff 12px,
+        #ffffff 24px,
+        #dc2626 24px,
+        #dc2626 36px
+    );
+    background-size: 200% 200%;
+    animation: barberStripe 4s linear infinite;
+}
+
+@keyframes barberStripe {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* Buttons & Transitions */
+.btn-gold {
+    background-color: var(--gold);
+    color: #0b0d12;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    background-color: var(--gold-hover);
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
+}
+
+.btn-outline-gold {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover,
+.btn-check:checked + .btn-outline-gold {
+    background-color: var(--gold);
+    color: #0b0d12;
+}
+
+/* Keyframe Pulse Glow for Primary CTAs */
+.pulse-cta {
+    animation: goldPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes goldPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
+    50% { box-shadow: 0 0 18px 4px rgba(250, 204, 21, 0.25); }
+}
+
+/* Navbar Brand Badge & Link Hover Transitions */
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: var(--gold);
+    color: #0b0d12;
+    border-radius: 8px;
+    transition: transform 0.4s ease;
+}
+
+.navbar-brand:hover .brand-badge {
+    transform: rotate(25deg) scale(1.08);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--text-secondary);
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--gold) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 10%;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+/* Login Gate Entrance Animation */
+.auth-hero-panel {
+    background: linear-gradient(135deg, #1d2230 0%, #0d1017 100%);
+    border-right: 1px solid rgba(250, 204, 21, 0.25);
+}
+
+.auth-card-entrance {
+    animation: fadeSlideUp 0.7s ease-out forwards;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Barber Profile Photo & Floating Experience Badge */
+.barber-photo-frame {
+    position: relative;
+    max-width: 360px;
+}
+
+.barber-portrait {
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.barber-portrait:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(250, 204, 21, 0.25);
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -14px;
+    right: -14px;
+    background: var(--gold);
+    padding: 10px 18px;
+    border-radius: 14px;
+    text-align: center;
+    animation: floatBadge 3s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* Haircut Cards: Transitions, Scale Transform & Overlay Reveal */
+.cut-card {
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cut-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold) !important;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+.cut-img-wrapper {
+    height: 230px;
+    overflow: hidden;
+    background: var(--bg-surface);
+}
+
+.cut-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.cut-card:hover .cut-img {
+    transform: scale(1.1);
+}
+
+.cut-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 13, 18, 0.9);
+    color: #ffffff;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.cut-card:hover .cut-overlay {
+    opacity: 1;
+}
+
+.price-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(11, 13, 18, 0.92);
+    color: #facc15;
+    border: 1px solid #facc15;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Scroll-Triggered Slide-In Animations */
+.animation-element.slide-left {
+    opacity: 0;
+    transform: translateX(-35px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+
+.animation-element.slide-left.in-view {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Service & Booking Cards Hover */
+.service-highlight-card,
+.booking-item-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.service-highlight-card:hover,
+.booking-item-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold) !important;
+}
+
+/* Footer Social Icons */
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--gold);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background: var(--gold);
+    color: #0b0d12;
+    transform: translateY(-3px);
+}
